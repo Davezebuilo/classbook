@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ChevronRight, Download, Link2, Quote, Sparkles } from 'lucide-react'
+import { ArrowRight, ChevronRight, Download, Link2, Quote } from 'lucide-react'
 import { Picture } from '../../components/ui/Picture'
 import { Button } from '../../components/ui/Button'
 import { CopyButton } from '../../components/ui/CopyButton'
@@ -99,7 +99,6 @@ export default function Overview() {
               <span className="absolute inset-0 -z-10 bg-gradient-to-t from-midnight/80 via-midnight/50 to-midnight/40" />
               <Tilt rest={2} className="w-[230px]">
                 <div className="rounded-lg bg-white p-5 pb-6 text-center shadow-lift">
-                  <span className="mb-3 ml-auto grid size-6 place-items-center rounded-full bg-brand-soft text-brand"><Sparkles className="size-3" /></span>
                   <Picture name={featured.image} alt="" className="mx-auto aspect-[132/134] w-[132px]" />
                   <p className="mt-4 font-display text-lg text-ink">Chinedu Okafor</p>
                   <p className="text-[9px] tracking-[0.2em] text-brand uppercase">University of Lagos</p>

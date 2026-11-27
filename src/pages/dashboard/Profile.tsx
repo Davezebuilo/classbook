@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Award, Compass, Heart, ImagePlus, Quote, Save, Sparkles } from 'lucide-react'
+import { Award, Compass, Heart, ImagePlus, Quote, Save } from 'lucide-react'
 import { Picture } from '../../components/ui/Picture'
 import { Button } from '../../components/ui/Button'
 import { Input, Select, Textarea } from '../../components/ui/Field'
@@ -126,7 +126,7 @@ export default function DashboardProfile() {
             </div>
           </Tilt>
           <div className="rounded-xl bg-ink p-5 text-white">
-            <p className="flex items-center gap-2 font-display text-lg"><Sparkles className="size-5 text-[#7c93ff]" /> Curator’s Tip</p>
+            <p className="font-display text-lg">Curator’s Tip</p>
             <p className="mt-3 text-sm leading-6 text-white/80">Professional portraits with soft, natural lighting tend to look best in the final printed volume. Avoid filters or heavy cropping for the highest fidelity.</p>
             <a href="#" onClick={(e) => e.preventDefault()} className="mt-3 inline-block text-xs font-semibold tracking-[0.12em] text-[#7c93ff] uppercase hover:text-white">View guidelines</a>
           </div>

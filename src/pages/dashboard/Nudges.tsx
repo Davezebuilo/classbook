@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDownWideNarrow, Heart, History, ListFilter, PartyPopper, Send, Sparkles, Image as ImageIcon } from 'lucide-react'
+import { ArrowDownWideNarrow, Heart, History, ListFilter, PartyPopper, Quote, Send, Image as ImageIcon } from 'lucide-react'
 import { Picture } from '../../components/ui/Picture'
 import { Button } from '../../components/ui/Button'
 import { Magnetic } from '../../components/motion/Magnetic'
@@ -10,7 +10,7 @@ import { gsap, prefersReducedMotion, useGSAP } from '../../lib/gsap'
 import { cn } from '../../lib/cn'
 import { springSnappy } from '../../lib/motion'
 
-const railIcon = [Heart, ImageIcon, Sparkles]
+const railIcon = [Heart, ImageIcon, Quote]
 
 /** Reply field: the send button wakes up when there's text; on send the message lifts away and a sent chip remains. */
 function Reply({ to }: { to: string }) {
