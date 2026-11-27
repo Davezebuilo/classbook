@@ -132,14 +132,14 @@ I split the work between two libraries on purpose:
 | | Framer Motion | GSAP |
 |---|---|---|
 | Thinks in | **State.** Something changed, so animate to it. | **Time.** A sequence plays, or scroll position drives it. |
-| Used for | Presses, toggles, selected pills (`layoutId`), list re-ordering, modals, page transitions, toasts | Headline reveals (SplitText), scroll-scrubbed threads, count-ups, marquees, confetti, parallax |
+| Used for | Presses, toggles, selected pills (`layoutId`), list re-ordering, modals, page transitions, toasts | Headline reveals (SplitText), staged entrances, count-ups, marquees, confetti, parallax |
 
 One shared vocabulary (`src/lib/motion.ts`) keeps it coherent: a single ease-out curve `cubic-bezier(.22,1,.36,1)`, a *snappy* spring for things you touch and a *soft* spring for things that arrive.
 
 ### Signature moments
 
 - **Masked headline rise.** Every display headline splits into words that rise out of a mask with a slight rotation, like type being set. The gradient word keeps its gradient through the split, which took some CSS care: each split word re-applies the clipped gradient.
-- **The thread.** On *How It Works*, a hairline gradient draws across the three steps, scrubbed to scroll. I tried scroll-scrubbing the cards too, and rejected it: a visitor who stopped mid-scroll saw half-faded cards. Now **only the decoration is scrubbed**; content enters on a timed, one-shot trigger. Nothing is ever left half-visible.
+- **Steps that arrive in order.** On *How It Works*, the three cards rise in sequence and each number badge spins into place a beat after its card. I first tried scroll-scrubbing the cards with a connecting thread; a visitor who stopped mid-scroll saw half-faded cards, and the thread only peeked through the gaps between them. Now the entrance is a timed, one-shot trigger, so nothing is ever left half-visible.
 - **The portrait unveil.** On the public profile, the graduation portrait wipes up from the bottom like a print pulled from a sleeve. It scales down from 125% as it reveals, then drifts against the scroll.
 - **Payment success.** The ring pops, the check draws itself (`pathLength`), a pulse radiates twice, and a contained confetti burst fires from behind the badge. The whole thing is over in about a second.
 
@@ -183,7 +183,8 @@ One shared vocabulary (`src/lib/motion.ts`) keeps it coherent: a single ease-out
 
 Building the design myself surfaced things a static file can’t:
 
-- **The scrubbed cards** (above). Scrubbing content to scroll looked great in my head and failed in the browser, so I moved it to decoration only.
+- **The scrubbed cards** (above). Scrubbing content to scroll looked great in my head and failed in the browser, so I cut it.
+- **GSAP vs CSS transitions.** Cards had CSS hover transitions on `transform` while GSAP animated the same property; they fought and left cards stuck mid-entrance. GSAP now drives a wrapper and hover lives on the element inside.
 - **Duplicate panel.** The dashboard profile frame had two panels titled *“Where I’m headed”*. The second one’s placeholder was *“Dedicated to…”*, so in code it became **Dedication**.
 - **Copy fixes.** *“Join you ClassBook”* → *“Join ClassBook”*, *“Its been a while”* → *“It’s been a while”*.
 - **The crest.** The university mark in Figma was a cropped ellipse over a wide logo lockup. In code I cut a clean square crest from it, and the watermark rotates slowly behind the hero.
